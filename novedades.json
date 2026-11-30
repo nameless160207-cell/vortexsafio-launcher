@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.2.10",
+    "date": "2026-11-30",
+    "title": "Soporte para modo No Premium",
+    "items": [
+      "Ahora puedes jugar con cualquier nombre de usuario sin necesidad de cuenta de Microsoft.",
+      "Selector de cuentas integrado para alternar fácilmente entre cuentas de Microsoft y No Premium.",
+      "Carga automática de skins para avatares No Premium."
+    ]
+  },
+  {
     "version": "1.2.9",
     "date": "2026-11-30",
     "title": "Launcher con un aspecto más sencillo",
