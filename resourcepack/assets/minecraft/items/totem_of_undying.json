@@ -1,0 +1,48 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:custom_model_data",
+    "index": 0,
+    "cases": [
+      {
+        "when": "vortexsafio:creeper",
+        "model": {
+          "type": "minecraft:model",
+          "model": "vortexsafio:item/totem_creeper"
+        }
+      },
+      {
+        "when": "vortexsafio:enderman",
+        "model": {
+          "type": "minecraft:model",
+          "model": "vortexsafio:item/totem_enderman"
+        }
+      },
+      {
+        "when": "vortexsafio:blaze",
+        "model": {
+          "type": "minecraft:model",
+          "model": "vortexsafio:item/totem_blaze"
+        }
+      },
+      {
+        "when": "vortexsafio:phantom",
+        "model": {
+          "type": "minecraft:model",
+          "model": "vortexsafio:item/totem_phantom"
+        }
+      },
+      {
+        "when": "vortexsafio:wither",
+        "model": {
+          "type": "minecraft:model",
+          "model": "vortexsafio:item/totem_wither"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "minecraft:item/totem_of_undying"
+    }
+  }
+}

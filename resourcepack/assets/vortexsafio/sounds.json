@@ -1,0 +1,33 @@
+{
+  "lowhealth.heartbeat": {
+    "subtitle": "subtitles.vortexsafio.lowhealth.heartbeat",
+    "sounds": [
+      { "name": "vortexsafio:lowhealth/heartbeat1", "preload": true },
+      { "name": "vortexsafio:lowhealth/heartbeat2", "preload": true },
+      { "name": "vortexsafio:lowhealth/heartbeat3", "preload": true }
+    ]
+  },
+  "lowhealth.breathing": {
+    "subtitle": "subtitles.vortexsafio.lowhealth.breathing",
+    "sounds": [
+      { "name": "vortexsafio:lowhealth/breathing", "preload": true }
+    ]
+  },
+  "music.menu": {
+    "sounds": [
+      { "name": "vortexsafio:music/menu", "stream": true }
+    ]
+  },
+  "death.sting": {
+    "subtitle": "subtitles.vortexsafio.death",
+    "sounds": [
+      { "name": "vortexsafio:death/sting", "preload": true }
+    ]
+  },
+  "death.vortex": {
+    "subtitle": "subtitles.vortexsafio.death.vortex",
+    "sounds": [
+      { "name": "vortexsafio:death/vortex", "preload": true }
+    ]
+  }
+}

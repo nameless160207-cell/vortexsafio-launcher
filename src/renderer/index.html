@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>VortexSafio Launcher</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="logo.js"></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="titlebar">
+    <div class="brand">
+      <img src="img/icon-small.png" alt="">
+      <span class="brand-name" id="brand-name">VortexSafio</span>
+    </div>
+    <button class="update-pill hidden" id="update-pill" type="button" disabled></button>
+    <div class="titlebar-space"></div>
+    <nav class="links" id="links" aria-label="Redes del evento"></nav>
+    <div class="win-controls">
+      <button class="win-btn" id="btn-min" title="Minimizar" aria-label="Minimizar">
+        <svg viewBox="0 0 12 12"><path d="M2.5 6h7" /></svg>
+      </button>
+      <button class="win-btn close" id="btn-close" title="Cerrar" aria-label="Cerrar">
+        <svg viewBox="0 0 12 12"><path d="M3 3l6 6M9 3l-6 6" /></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="content">
+    <section class="section">
+      <div class="section-head">
+        <h1 class="heading">Instancias</h1>
+        <button class="server-status" id="server-status" type="button" disabled>
+          <span class="dot wait" id="server-dot"></span>
+          <span class="server-text">
+            <b id="server-title">Servidor del evento</b>
+            <span id="server-detail">Comprobando…</span>
+          </span>
+        </button>
+      </div>
+
+      <div class="instances">
+        <button class="instance featured" id="inst-event" type="button" aria-pressed="true">
+          <span class="cover event-cover">
+            <span class="cover-art" id="event-art"></span>
+            <span class="badge">Evento</span>
+            <span class="selected-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4L18 8.5" /></svg></span>
+          </span>
+          <span class="inst-body">
+            <span class="inst-title" id="event-title">VortexSafio 1</span>
+            <span class="inst-meta" id="event-meta"></span>
+          </span>
+        </button>
+
+        <button class="instance" id="btn-version" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="version-pop">
+          <span class="cover vanilla-cover">
+            <span class="cover-version" id="version-name"></span>
+            <span class="cover-label" id="version-tag">Vanilla</span>
+            <span class="selected-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4L18 8.5" /></svg></span>
+          </span>
+          <span class="inst-body">
+            <span class="inst-title" id="vanilla-title">Otra versión</span>
+            <span class="inst-meta" id="vanilla-meta"></span>
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="heading">Novedades</h2>
+      <div class="news-grid" id="news-list"></div>
+    </section>
+  </main>
+
+  <footer class="dock">
+    <button class="account" id="account" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="account-pop" title="Gestionar cuenta"></button>
+
+    <div class="dock-center">
+      <div class="selection" id="selection">
+        <span class="selection-name" id="selection-name"></span>
+        <span class="selection-sub" id="play-sub"></span>
+      </div>
+      <div class="progress" id="progress" aria-live="polite">
+        <div class="progress-top">
+          <span id="progress-label">Preparando…</span>
+          <span id="progress-pct"></span>
+        </div>
+        <div class="bar"><div class="bar-fill" id="bar-fill"></div></div>
+        <div class="progress-bottom">
+          <span id="progress-detail"></span>
+          <button class="link-btn" id="btn-cancel">Cancelar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="dock-actions">
+      <button class="icon-btn" id="btn-folder" title="Abrir carpeta del juego" aria-label="Abrir carpeta del juego">
+        <svg viewBox="0 0 24 24"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h3.6l2.2 2.2h7.2A2.5 2.5 0 0 1 21 9.7v7.8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z" /></svg>
+      </button>
+      <button class="icon-btn" id="btn-settings" title="Ajustes" aria-label="Ajustes">
+        <svg viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" /><circle cx="12" cy="12" r="3" /></svg>
+      </button>
+      <button class="play" id="play">
+        <span class="play-label" id="play-label">JUGAR</span>
+        <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z" /></svg>
+      </button>
+    </div>
+  </footer>
+
+  <div class="overlay picker-overlay" id="version-pop" aria-hidden="true">
+    <div class="picker" id="version-picker" role="dialog" aria-modal="true" aria-labelledby="picker-title">
+      <div class="picker-head">
+        <h3 id="picker-title">Elige versión</h3>
+        <button class="icon-btn small" id="picker-close" title="Cerrar" aria-label="Cerrar">
+          <svg viewBox="0 0 12 12"><path d="M3 3l6 6M9 3l-6 6" /></svg>
+        </button>
+      </div>
+      <input type="search" id="version-search" placeholder="Buscar versión…" spellcheck="false" aria-label="Buscar versión">
+      <div class="version-list" id="version-list" role="listbox" aria-label="Versiones"></div>
+      <label class="switch-row version-snapshots">
+        <span>Mostrar snapshots</span>
+        <input type="checkbox" id="version-snapshots">
+        <span class="switch" aria-hidden="true"></span>
+      </label>
+    </div>
+  </div>
+
+  <div class="overlay picker-overlay" id="account-pop" aria-hidden="true">
+    <div class="picker account-picker" id="account-picker" role="dialog" aria-modal="true" aria-labelledby="acc-picker-title">
+      <div class="picker-head">
+        <h3 id="acc-picker-title">Cuentas</h3>
+        <button class="icon-btn small" id="account-close" title="Cerrar" aria-label="Cerrar">
+          <svg viewBox="0 0 12 12"><path d="M3 3l6 6M9 3l-6 6" /></svg>
+        </button>
+      </div>
+
+      <div class="acc-saved-wrap hidden" id="acc-saved-wrap">
+        <div class="acc-section-title">Cuentas guardadas</div>
+        <div class="account-list" id="account-list" role="listbox" aria-label="Cuentas guardadas"></div>
+      </div>
+
+      <div class="acc-new-wrap">
+        <div class="acc-section-title" id="acc-new-title">Añadir cuenta</div>
+        <div class="acc-tabs" role="tablist">
+          <button type="button" class="tab active" data-acc-tab="offline" role="tab" id="acc-tab-offline">No Premium</button>
+          <button type="button" class="tab" data-acc-tab="microsoft" role="tab" id="acc-tab-microsoft">Microsoft</button>
+        </div>
+
+        <div class="acc-tab-body" data-acc-body="offline">
+          <p class="acc-tab-desc">Juega con tu propio nombre sin necesidad de tener una cuenta de pago.</p>
+          <form class="offline-form" id="offline-form">
+            <div class="offline-input-row">
+              <input type="text" id="offline-name" placeholder="Nombre de usuario (ej. Steve)" maxlength="16" spellcheck="false" autocomplete="off" aria-label="Nombre de usuario">
+              <button type="submit" class="primary-btn" id="btn-offline-submit">Entrar</button>
+            </div>
+            <small class="offline-hint">De 3 a 16 caracteres (letras, números y _)</small>
+          </form>
+        </div>
+
+        <div class="acc-tab-body hidden" data-acc-body="microsoft">
+          <p class="acc-tab-desc">Inicia sesión con tu cuenta oficial de Microsoft con Minecraft comprado.</p>
+          <button type="button" class="login-btn ms-btn" id="btn-ms-login">
+            <span class="ms-logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span>Iniciar sesión con Microsoft</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer-backdrop" data-close></div>
+    <aside class="drawer-panel" role="dialog" aria-label="Ajustes">
+      <div class="drawer-head">
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-tab="settings" role="tab">Ajustes</button>
+          <button class="tab" data-tab="console" role="tab">Consola</button>
+        </div>
+        <button class="icon-btn small" data-close title="Cerrar" aria-label="Cerrar">
+          <svg viewBox="0 0 12 12"><path d="M3 3l6 6M9 3l-6 6" /></svg>
+        </button>
+      </div>
+
+      <div class="tab-body" data-body="settings">
+        <section class="setting">
+          <div class="setting-head"><span>Memoria RAM</span><b id="ram-value">4 GB</b></div>
+          <input type="range" id="ram" min="1024" max="8192" step="256">
+          <small id="ram-hint"></small>
+        </section>
+
+        <section class="setting">
+          <label class="switch-row">
+            <span>Pantalla completa</span>
+            <input type="checkbox" id="fullscreen">
+            <span class="switch" aria-hidden="true"></span>
+          </label>
+          <div class="res-row" id="res-row">
+            <span>Ventana</span>
+            <input type="number" id="width" min="640" max="7680" aria-label="Ancho">
+            <span class="times">×</span>
+            <input type="number" id="height" min="480" max="4320" aria-label="Alto">
+          </div>
+        </section>
+
+        <section class="setting">
+          <div class="setting-head"><span>Al abrir Minecraft</span></div>
+          <div class="segmented" id="after-launch">
+            <button data-value="hide">Ocultar</button>
+            <button data-value="minimize">Minimizar</button>
+            <button data-value="keep">Dejar abierto</button>
+          </div>
+        </section>
+
+        <section class="setting">
+          <div class="setting-head"><span>Argumentos de Java</span><small>avanzado</small></div>
+          <input type="text" id="java-args" placeholder="Ej.: -XX:+UseZGC" spellcheck="false">
+        </section>
+
+        <section class="setting actions">
+          <button class="ghost-btn" id="btn-open-game">Abrir carpeta del juego</button>
+          <button class="ghost-btn" id="btn-repair">Reparar archivos</button>
+          <button class="ghost-btn" id="btn-manage-account">Cambiar cuenta</button>
+          <button class="ghost-btn danger" id="btn-logout">Cerrar sesión</button>
+        </section>
+
+        <p class="drawer-foot" id="drawer-foot"></p>
+      </div>
+
+      <div class="tab-body hidden" data-body="console">
+        <div class="console-tools">
+          <button class="ghost-btn" id="btn-copy-log">Copiar</button>
+          <button class="ghost-btn" id="btn-open-logs">Abrir carpeta de logs</button>
+        </div>
+        <pre class="console" id="console">Aquí aparecerá lo que escriba Minecraft al iniciarse.</pre>
+      </div>
+    </aside>
+  </div>
+
+  <div class="overlay modal" id="modal" aria-hidden="true">
+    <div class="modal-card" role="alertdialog" aria-labelledby="modal-title">
+      <div class="modal-badge" id="modal-badge">!</div>
+      <h2 id="modal-title"></h2>
+      <p id="modal-text"></p>
+      <pre class="modal-log hidden" id="modal-log"></pre>
+      <div class="modal-actions">
+        <button class="ghost-btn" id="modal-console">Ver consola</button>
+        <button class="primary-btn" id="modal-ok">Aceptar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+</body>
+</html>

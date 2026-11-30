@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "vortexsafio",
+  "version": "2.4.3",
+  "name": "VortexSafio",
+  "description": "Menús del evento con su música, animación de muerte con contador de vidas para todos, latido y respiración con poca vida, pantalla roja y destello al recibir daño.",
+  "authors": ["VortexSafio"],
+  "license": "All-Rights-Reserved",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.vortexsafio.lowhealth.LowHealthClient"]
+  },
+  "mixins": ["vortexsafio.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": ">=26.1 <27",
+    "java": ">=21"
+  }
+}

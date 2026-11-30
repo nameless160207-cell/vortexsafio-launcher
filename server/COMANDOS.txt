@@ -1,0 +1,405 @@
+VORTEXSAFIO · COMANDOS DE LOS DATAPACKS DEL SERVIDOR
+Generado automáticamente el 2026-11-30 con los datapacks de esta carpeta.
+No lo edites a mano: se rehace solo cada vez que se generan los datapacks.
+
+ANTES DE NADA
+- Hace falta ser operador del servidor (en la consola del servidor: op TuNombre).
+- Se escriben en el chat del juego, con la barra. En la consola del servidor van sin la barra.
+- Donde pone Nombre, escribe el nombre exacto del jugador.
+- Los comandos que «te dan» algo se lo dan a quien los escribe. Para dárselo a otro jugador (o desde
+  la consola): /execute as Nombre run function ... (con la misma función).
+- Si al escribir /function el chat sugiere «with block / entity / storage», ignóralo y pulsa Enter.
+- Si un comando da «función desconocida», ese datapack no está en el servidor o es una versión vieja
+  (cópialo otra vez de esta carpeta a world/datapacks y reinicia). Para ver cuáles hay cargados:
+
+/function #vortexsafio:info
+    Dice qué datapacks del evento están cargados (vidas, tótems y ruleta) y de qué fecha son.
+
+====================================================================================================
+VIDAS, CUCHARA Y TENEDOR DE RESURRECCIÓN   (datapack vortexsafio-vidas.zip)
+====================================================================================================
+
+/scoreboard players set Nombre vidas 3
+    Pone las vidas de un jugador (aquí, 3).
+
+/scoreboard players add Nombre vidas 1
+    Le da una vida más. Sirve también para dejar volver a un eliminado sin cuchara (aunque no esté
+    conectado): vuelve solo a supervivencia, donde estaba.
+
+/scoreboard players set #inicial vs_config 5
+    Vidas con las que empiezan los jugadores nuevos (aquí, 5). #inicial se escribe tal cual.
+
+/scoreboard players reset * vidas
+    Todos vuelven a las vidas iniciales; los eliminados vuelven solos a supervivencia.
+
+/function vortexsafio:resurreccion/dar/cuchara
+    Te da una cuchara de resurrección. Clic derecho: elige a un jugador eliminado y vuelve a tu lado
+    con 1 vida.
+
+/function vortexsafio:resurreccion/dar/tenedor
+    Te da un tenedor de resurrección. Clic derecho: elige a un jugador eliminado y vuelve a tu lado
+    con 2 vidas.
+
+/function vortexsafio:resurreccion/lista
+    Muestra los jugadores eliminados que se pueden revivir con la cuchara o el tenedor.
+
+/execute as Nombre run function vortexsafio:resurreccion/dar/cuchara
+    Igual, pero para otro jugador (escribe su nombre exacto en lugar de Nombre). Sirve para todos:
+    cambia cuchara por tenedor.
+
+/loot give Nombre loot vortexsafio:resurreccion/cuchara
+    Lo mismo, con la tabla de botín.
+
+/loot insert X Y Z loot vortexsafio:resurreccion/cuchara
+    Lo mete en el cofre o barril que hay en esas coordenadas (X Y Z).
+
+====================================================================================================
+TÓTEMS ESPECIALES   (datapack vortexsafio-totems.zip)
+====================================================================================================
+
+/function vortexsafio:totems/dar/creeper
+    Te da un Tótem Creeper. Te salva de la muerte y explotas como un creeper. Daña a los demás, no a
+    ti, y no rompe bloques.
+
+/function vortexsafio:totems/dar/enderman
+    Te da un Tótem Enderman. Te salva de la muerte y te teletransporta lejos, como un enderman
+    (hasta 32 bloques).
+
+/function vortexsafio:totems/dar/blaze
+    Te da un Tótem Blaze. Te salva de la muerte y prende fuego a todo lo que tengas cerca (6
+    bloques).
+
+/function vortexsafio:totems/dar/phantom
+    Te da un Tótem Phantom. Te salva de la muerte y te lanza al aire; después bajas planeando, sin
+    daño de caída.
+
+/function vortexsafio:totems/dar/wither
+    Te da un Tótem Wither. Te salva de la muerte. Quien te estaba matando se marchita y le sale una
+    rosa del Wither a los pies.
+
+/execute as Nombre run function vortexsafio:totems/dar/creeper
+    Igual, pero para otro jugador (escribe su nombre exacto en lugar de Nombre). Sirve para todos:
+    cambia creeper por enderman, blaze, phantom o wither.
+
+/loot give Nombre loot vortexsafio:totems/creeper
+    Lo mismo, con la tabla de botín.
+
+/loot insert X Y Z loot vortexsafio:totems/creeper
+    Lo mete en el cofre o barril que hay en esas coordenadas (X Y Z).
+
+====================================================================================================
+RULETA Y MOMENTO REVIIL   (datapack vortexsafio-ruleta.zip)
+====================================================================================================
+
+/function vortexsafio:ruleta/girar
+    Gira la ruleta ahora. Durante un MOMENTO REVIIL gira la ruleta del Reviil, que añade un bufo.
+
+/function vortexsafio:ruleta/girar_reviil
+    Gira la ruleta normal y hace que se pare en el MOMENTO REVIIL (con toda su animación).
+
+/function vortexsafio:ruleta/reviil
+    Empieza un MOMENTO REVIIL al instante, sin pasar por la ruleta.
+
+/function vortexsafio:ruleta/reviil_fin
+    Termina el MOMENTO REVIIL antes de tiempo y quita sus bufos.
+
+/function vortexsafio:ruleta/pausar
+    La ruleta deja de girar sola (a mano se puede seguir girando).
+
+/function vortexsafio:ruleta/reanudar
+    La ruleta vuelve a girar sola; la cuenta para el siguiente giro empieza de cero.
+
+/function vortexsafio:ruleta/bufos/estado
+    Muestra qué bufos del MOMENTO REVIIL están activos.
+
+/function vortexsafio:ruleta/bufos/quitar_todos
+    Quita todos los bufos del MOMENTO REVIIL que estén activos.
+
+BUFOS DEL MOMENTO REVIIL (24)
+Salen solos en las ruletas del MOMENTO REVIIL y se quitan solos cuando termina. También se pueden
+poner o quitar a mano (todos ven el aviso en el chat). Uno puesto a mano fuera de un MOMENTO REVIIL
+se queda hasta que lo quites, salvo los que dicen cuánto duran.
+
+AGUA ÁCIDA: El agua quema: un corazón de daño por cada segundo dentro.
+    /function vortexsafio:ruleta/bufos/agua/activar
+    /function vortexsafio:ruleta/bufos/agua/quitar
+
+ARAÑAS VELOCES: Las arañas corren un 60 % más.
+    /function vortexsafio:ruleta/bufos/aranas/activar
+    /function vortexsafio:ruleta/bufos/aranas/quitar
+
+ARCOS DE PODER: Los esqueletos llevan arcos con Poder IV y Empuje.
+    /function vortexsafio:ruleta/bufos/arcos/activar
+    /function vortexsafio:ruleta/bufos/arcos/quitar
+
+CAÍDAS LETALES: El daño de caída es el doble.
+    /function vortexsafio:ruleta/bufos/caidas/activar
+    /function vortexsafio:ruleta/bufos/caidas/quitar
+
+CAMAS MALDITAS: Usar una cama os mata al instante (solo os salva un tótem).
+    /function vortexsafio:ruleta/bufos/camas/activar
+    /function vortexsafio:ruleta/bufos/camas/quitar
+
+COFRES TRAMPA: Abrir un cofre o un barril os envenena.
+    /function vortexsafio:ruleta/bufos/cofres/activar
+    /function vortexsafio:ruleta/bufos/cofres/quitar
+
+CREEPERS CARGADOS: Todos los creepers están cargados: su explosión es el doble de grande.
+    /function vortexsafio:ruleta/bufos/cargados/activar
+    /function vortexsafio:ruleta/bufos/cargados/quitar
+
+CREEPERS FANTASMA: Los creepers son invisibles.
+    /function vortexsafio:ruleta/bufos/fantasmas/activar
+    /function vortexsafio:ruleta/bufos/fantasmas/quitar
+
+EMPUJONES: Los golpes de los monstruos os mandan volando.
+    /function vortexsafio:ruleta/bufos/empujones/activar
+    /function vortexsafio:ruleta/bufos/empujones/quitar
+
+FATIGA MINERA: Picáis más lento (Fatiga minera I).
+    /function vortexsafio:ruleta/bufos/fatiga/activar
+    /function vortexsafio:ruleta/bufos/fatiga/quitar
+
+GIGANTES: Los monstruos son un 50 % más grandes y os alcanzan desde más lejos.
+    /function vortexsafio:ruleta/bufos/gigantes/activar
+    /function vortexsafio:ruleta/bufos/gigantes/quitar
+
+GOLPES BRUTALES: Los monstruos que pegan cuerpo a cuerpo hacen 3 de daño más (1,5 corazones).
+    /function vortexsafio:ruleta/bufos/golpes/activar
+    /function vortexsafio:ruleta/bufos/golpes/quitar
+
+HAMBRE VORAZ: Tenéis Hambre II todo el rato.
+    /function vortexsafio:ruleta/bufos/hambre/activar
+    /function vortexsafio:ruleta/bufos/hambre/quitar
+
+MECHA CORTA: Los creepers explotan el doble de rápido.
+    /function vortexsafio:ruleta/bufos/mecha/activar
+    /function vortexsafio:ruleta/bufos/mecha/quitar
+
+MOBS ANFIBIOS: Los monstruos van muchísimo más rápido por el agua.
+    /function vortexsafio:ruleta/bufos/anfibios/activar
+    /function vortexsafio:ruleta/bufos/anfibios/quitar
+
+MONSTRUOS BLINDADOS: Los monstruos tienen 8 puntos de armadura más.
+    /function vortexsafio:ruleta/bufos/armadura/activar
+    /function vortexsafio:ruleta/bufos/armadura/quitar
+
+MONSTRUOS DUROS: Los monstruos tienen un 50 % más de vida.
+    /function vortexsafio:ruleta/bufos/vida/activar
+    /function vortexsafio:ruleta/bufos/vida/quitar
+
+NO MUERTOS AL SOL: Los zombis y esqueletos ya no arden de día.
+    /function vortexsafio:ruleta/bufos/sol/activar
+    /function vortexsafio:ruleta/bufos/sol/quitar
+
+OJO DE HALCÓN: Los monstruos te ven y te persiguen desde el doble de lejos.
+    /function vortexsafio:ruleta/bufos/vista/activar
+    /function vortexsafio:ruleta/bufos/vista/quitar
+
+OSCURIDAD: Veis mucho menos: Oscuridad durante 3 minutos.
+    /function vortexsafio:ruleta/bufos/oscuridad/activar
+    /function vortexsafio:ruleta/bufos/oscuridad/quitar
+
+PIERNAS DE PLOMO: Saltáis un 30 % menos durante 5 minutos.
+    /function vortexsafio:ruleta/bufos/salto/activar
+    /function vortexsafio:ruleta/bufos/salto/quitar
+
+PUERTAS MALDITAS: Abrir o cerrar una puerta os mata al instante (solo os salva un tótem).
+    /function vortexsafio:ruleta/bufos/puertas/activar
+    /function vortexsafio:ruleta/bufos/puertas/quitar
+
+REFUERZOS: Al pegar a un zombi, puede llamar a otros zombis.
+    /function vortexsafio:ruleta/bufos/refuerzos/activar
+    /function vortexsafio:ruleta/bufos/refuerzos/quitar
+
+ZOMBIS ÁGILES: Los zombis corren un 50 % más.
+    /function vortexsafio:ruleta/bufos/zombis/activar
+    /function vortexsafio:ruleta/bufos/zombis/quitar
+
+====================================================================================================
+DÍAS: LA DIFICULTAD SUBE CADA DÍA   (datapack vortexsafio-dias.zip)
+====================================================================================================
+
+/function vortexsafio:dias/ver
+    Muestra el día, lo que falta para el siguiente y todos los cambios activos (los jugadores:
+    /trigger dia).
+
+/function vortexsafio:dias/siguiente
+    Pasa al día siguiente ahora mismo (con su anuncio). El reloj del nuevo día empieza de cero.
+
+/function vortexsafio:dias/anterior
+    Vuelve al día anterior y quita el cambio del día en el que estabais.
+
+/function vortexsafio:dias/poner {dia:10}
+    Pone el día que digas (aquí, el 10) con todos sus cambios. El reloj empieza de cero.
+
+/function vortexsafio:dias/pausar
+    Para el reloj de los días (los cambios siguen). Útil si el servidor va a estar abierto sin
+    evento.
+
+/function vortexsafio:dias/reanudar
+    El reloj de los días vuelve a correr desde donde se paró.
+
+/function vortexsafio:dias/tormenta_quitar
+    Quita la tormenta de muerte que haya ahora.
+
+/function vortexsafio:dias/alma/probar
+    Pone delante de ti un chillador muerto y un Warden con 1 de vida, para ver la resurrección al
+    matarlo.
+
+/function vortexsafio:dias/dar/armadura
+    Te da la Armadura del Vacío entera (irrompible; con las 4 piezas puestas, +4 corazones,
+    Resistencia II y no te pueden empujar desde el día 25).
+
+/function vortexsafio:dias/dar/corazon
+    Te da un Corazón de Vortex (al comerlo, +1 corazón de vida máxima para siempre, como mucho 2).
+
+/function vortexsafio:dias/jefes/bruto/invocar
+    Hace aparecer un jefe «Bruto» donde estás (para eventos de la serie).
+
+/function vortexsafio:dias/jefes/caballero/invocar
+    Hace aparecer un jefe «Caballero Infernal» donde estás (para eventos de la serie).
+
+/function vortexsafio:dias/jefes/centinela/invocar
+    Hace aparecer un jefe «Centinela de Escarcha» donde estás (para eventos de la serie).
+
+/function vortexsafio:dias/jefes/francotirador/invocar
+    Hace aparecer un jefe «Francotirador» donde estás (para eventos de la serie).
+
+/function vortexsafio:dias/jefes/nigromante/invocar
+    Hace aparecer un jefe «Nigromante» donde estás (para eventos de la serie).
+
+/function vortexsafio:dias/jefes/reina/invocar
+    Hace aparecer un jefe «Reina Araña» donde estás (para eventos de la serie).
+
+/function vortexsafio:dias/jefes/rey_ahogado/invocar
+    Hace aparecer un jefe «Rey Ahogado» donde estás (para eventos de la serie).
+
+/function vortexsafio:dias/jefes/titan/invocar
+    Hace aparecer un jefe «EL TITÁN» donde estás (para eventos de la serie).
+
+/function vortexsafio:dias/jefes/vigia/invocar
+    Hace aparecer un jefe «Vigía del Vacío» donde estás (para eventos de la serie).
+
+/function vortexsafio:dias/noche_de_sangre
+    Se hace de noche y empieza una NOCHE DE SANGRE ahora mismo (dura hasta el amanecer).
+
+/function vortexsafio:dias/noche_de_sangre_fin
+    Termina la NOCHE DE SANGRE (los monstruos que ya han salido se quedan).
+
+/execute as Nombre run function vortexsafio:dias/dar/armadura
+    Igual, pero para otro jugador (escribe su nombre exacto en lugar de Nombre). Sirve para todos:
+    cambia armadura por corazon.
+
+/trigger dia
+    La pueden usar todos los jugadores, sin ser operadores: muestra el día y los cambios activos.
+
+CAMBIOS DE CADA DÍA (se van sumando: el día 12 tiene los cambios del 1 al 12; ★ = día especial)
+
+Día 1 · TORMENTA DE MUERTE: Dificultad difícil siempre. Cada muerte trae una tormenta eléctrica: 10
+         min por cada día que llevamos, y se van sumando.
+
+Día 2 · ARAÑAS MUTANTES: Las arañas salen con un poder al azar: Velocidad II, Fuerza, Invisibilidad,
+         Regeneración o Resistencia.
+
+Día 3 · FLECHAS MALDITAS: Los esqueletos disparan flechas de Veneno, Lentitud o Debilidad.
+
+Día 4 · PHANTOMS GIGANTES: Los phantoms son enormes: más grandes, con más vida y pegando más fuerte.
+
+Día 5 · NOCHES ETERNAS: Dormir ya no hace pasar la noche: hay que aguantarla entera.
+
+Día 6 · CREEPERS ELÉCTRICOS: Uno de cada cuatro creepers sale cargado.
+
+Día 7 · NOCHES DE SANGRE: Algunas noches son NOCHES DE SANGRE: hasta el amanecer salen hordas de
+         monstruos cada 30 s alrededor de quien esté en el mundo normal. Al principio, 20 % de las
+         noches; un 2 % más cada día (hasta el 60 %).
+
+Día 8 · ZOMBIS ACORAZADOS: Los zombis salen con casco y peto de hierro (que no sueltan).
+
+Día 9 · PIEDRA VIVA: Al picar piedra o pizarra profunda, a veces sale un pez plateado (5 %).
+
+Día 10 · ★ CORAZONES ROTOS: Todos perdéis 2 corazones de vida máxima. Se recuperan con los Corazones
+         de Vortex que sueltan los jefes (cada uno, +1 corazón).
+
+Día 11 · EL BRUTO: Uno de cada 10 zombis es un BRUTO: más grande, 50 de vida, espada y Fuerza. Puede
+         soltar un Corazón de Vortex.
+
+Día 12 · AHOGADOS ARMADOS: Todos los ahogados llevan tridente (y lo lanzan).
+
+Día 13 · MALA SUERTE: Los tótems fallan: un 3 % de las veces no os salvan.
+
+Día 14 · ENDERMANS FURIOSOS: Los endermans pegan un 50 % más y son un 25 % más rápidos.
+
+Día 15 · EL FRANCOTIRADOR: Uno de cada 8 esqueletos es un FRANCOTIRADOR: arco con Poder V y Empuje
+         II, y os ve desde 64 bloques. Puede soltar un Corazón de Vortex.
+
+Día 16 · EL NETHER ARDE: Blazes, esqueletos wither, cubos de magma, brutos piglin y hoglins tienen
+         Fuerza y Resistencia. Y el calor del Nether os da Hambre.
+
+Día 17 · LOS CAÍDOS SE LEVANTAN: Quien muere se levanta como un zombi con su cabeza y su nombre:
+         fuerte, rápido y con el doble de vida. Si lo matáis, suelta la cabeza, que dice cuándo, de
+         qué y a manos de quién murió.
+
+Día 18 · MORDISCOS: Los golpes de zombi os dan Hambre y los de araña, Veneno.
+
+Día 19 · GHASTS INFERNALES: Los ghasts tienen el doble de vida y sus bolas de fuego explotan el
+         triple.
+
+Día 20 · ★ LA HORDA: Todos los monstruos tienen un 50 % más de vida.
+
+Día 21 · LA REINA ARAÑA: Una de cada 15 arañas es una REINA ARAÑA: enorme, 80 de vida, y cada 10 s
+         pone arañas de cueva si tiene a alguien cerca. Suelta un Corazón de Vortex 1 de cada 4
+         veces.
+
+Día 22 · MONSTRUOS VELOCES: Todos los monstruos son un 15 % más rápidos.
+
+Día 23 · MONSTRUOS BLINDADOS: Todos los monstruos tienen 4 puntos de armadura más.
+
+Día 24 · SLIMES COLOSALES: Los slimes y cubos de magma son un 50 % más grandes y tienen el doble de
+         vida.
+
+Día 25 · ★ CORAZONES ROTOS II: Perdéis otros 2 corazones de vida máxima (os quedan 6). Desde hoy,
+         cuatro jefes nuevos (Centinela de Escarcha, Caballero Infernal, Rey Ahogado y Vigía del
+         Vacío) pueden soltar las piezas de la Armadura del Vacío si los mata un jugador:
+         irrompible, y con las 4 puestas +4 corazones, Resistencia II y no te pueden empujar.
+
+Día 26 · EL END DESPIERTA: El dragón tiene el triple de vida, y mientras vive aparecen endermitas y
+         phantoms alrededor de quien esté en el End.
+
+Día 27 · SIN AVISO: Los creepers explotan antes: su mecha dura un tercio menos.
+
+Día 28 · MIEDO A LA OSCURIDAD: A oscuras (luz 3 o menos) os entra Debilidad y Lentitud. Llevad
+         antorchas.
+
+Día 29 · HUESOS DE CRISTAL: El daño de caída es un 50 % mayor.
+
+Día 30 · ★ SIN REGENERACIÓN: La vida ya no se recupera sola al tener la barra de comida llena. Solo
+         curan pociones, manzanas de oro y similares.
+
+Día 31 · LLAMADA DE LOS MUERTOS: Los zombis llaman a otros zombis cuando les pegáis.
+
+Día 32 · LA NIGROMANTE: Una de cada 3 brujas es una NIGROMANTE: 60 de vida, y cada 15 s levanta dos
+         zombis si tiene a alguien cerca. Suelta un Corazón de Vortex 1 de cada 4 veces.
+
+Día 33 · EXPLOSIONES MAYORES: Las explosiones de los creepers son un tercio más grandes.
+
+Día 34 · CAZADORES: Los monstruos os ven y os persiguen desde un 50 % más lejos.
+
+Día 35 · CARNE QUE SE CIERRA: Los monstruos se curan solos: medio corazón cada 2 segundos.
+
+Día 36 · PERLAS INFESTADAS: Cada perla de ender que lanzáis trae dos endermitas.
+
+Día 37 · TORMENTA ASESINA: Durante la tormenta de muerte caen rayos cerca de quien esté al aire
+         libre.
+
+Día 38 · EL TITÁN: Uno de cada 40 zombis es EL TITÁN: gigante, 150 de vida, Fuerza II y no se le
+         puede empujar. Suelta siempre un Corazón de Vortex, diamantes y, a veces, un tótem.
+
+Día 39 · SIN TREGUA: Todas las noches son NOCHES DE SANGRE.
+
+Día 40 · ★ JUICIO FINAL: Los monstruos hacen el doble de daño.
+
+Día 41+ · CADA DÍA PEOR: Cada día, los monstruos tienen un 5 % más de vida y de daño.
+
+====================================================================================================
+Más detalles en el README del proyecto (apartados de vidas, tótems especiales, ruleta y días).

@@ -1,0 +1,19 @@
+{
+  "menu.vortexsafio.play": "Jugar",
+  "menu.vortexsafio.options": "Opciones",
+  "menu.vortexsafio.quit": "Salir",
+  "menu.vortexsafio.resume": "Volver al juego",
+  "menu.vortexsafio.disconnect": "Desconectar",
+  "subtitles.vortexsafio.lowhealth.heartbeat": "Latido acelerado",
+  "subtitles.vortexsafio.lowhealth.breathing": "Respiración agitada",
+  "subtitles.vortexsafio.death": "Un jugador ha sido eliminado",
+  "subtitles.vortexsafio.death.vortex": "El vórtice se lo traga",
+  "death.vortexsafio.lives.you": "TE QUEDAN",
+  "death.vortexsafio.lives.you.one": "TE QUEDA",
+  "death.vortexsafio.lives.other": "LE QUEDAN",
+  "death.vortexsafio.lives.other.one": "LE QUEDA",
+  "death.vortexsafio.lives.unit": "VIDAS",
+  "death.vortexsafio.lives.unit.one": "VIDA",
+  "death.vortexsafio.lives.none": "SIN VIDAS",
+  "death.vortexsafio.players": "QUEDAN %s JUGADORES"
+}

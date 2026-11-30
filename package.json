@@ -1,0 +1,39 @@
+{
+  "name": "vortexsafio-launcher",
+  "productName": "VortexSafio Launcher",
+  "version": "1.2.9",
+  "description": "Launcher oficial del evento VortexSafio 1",
+  "main": "src/main/main.js",
+  "author": "VortexSafio",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "assets": "electron tools/render-assets.js",
+    "installer-art": "electron tools/make-installer-art.js",
+    "check": "node --check src/main/main.js",
+    "test:core": "node tools/test-core.js",
+    "test:accounts": "electron tools/test-offline-accounts.js",
+    "effects": "node tools/make-sounds.js && node tools/make-vignette.js",
+    "music": "node tools/make-music.js",
+    "death-sound": "node tools/make-death-sound.js",
+    "datapack": "node tools/make-datapack.js",
+    "totems": "node tools/make-totems.js",
+    "ruleta": "node tools/make-ruleta.js",
+    "mod": "node tools/build-mod.js",
+    "dist": "electron-builder --win --publish never --config electron-builder.config.js",
+    "release": "node tools/check-novedades.js --siguiente && npm version patch --no-git-tag-version && npm run installer-art && npm run dist",
+    "publicar": "node tools/publish-release.js",
+    "comandos": "node tools/lib/comandos.js",
+    "dias": "node tools/make-dias.js"
+  },
+  "dependencies": {
+    "adm-zip": "^0.6.1",
+    "electron-updater": "6.8.12",
+    "koffi": "^3.3.8"
+  },
+  "devDependencies": {
+    "electron": "^45.3.3",
+    "electron-builder": "^26.18.0"
+  }
+}

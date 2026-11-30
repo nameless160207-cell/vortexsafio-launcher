@@ -1,0 +1,168 @@
+{
+  "event": {
+    "name": "VortexSafio",
+    "edition": "1",
+    "tagline": "¿Sobrevivirás al vórtice?",
+    "subtitle": "Evento de Minecraft",
+    "links": {
+      "discord": "https://discord.gg/q9YVUSZedh",
+      "twitch": "https://www.twitch.tv/vortexkount",
+      "youtube": "https://www.youtube.com/@VORTEX-XP2",
+      "web": ""
+    }
+  },
+  "minecraft": {
+    "version": "26.3",
+    "loader": "fabric",
+    "loaderVersion": "latest"
+  },
+  "server": {
+    "name": "Servidor VortexSafio",
+    "address": "",
+    "port": 25565,
+    "autoConnect": true
+  },
+  "branding": {
+    "versionType": "VortexSafio 1",
+    "windowTitle": "VortexSafio 1",
+    "windowIcon": true,
+    "resourcePackFolder": "VortexSafio",
+    "packDescription": "§6§lVortexSafio 1§r §7· Pack del evento",
+    "defaultLanguage": "es_es",
+    "menuMusic": true,
+    "menuMusicVolume": 1
+  },
+  "effects": {
+    "lowHealth": {
+      "enabled": true,
+      "threshold": 3,
+      "heartbeatMinBpm": 90,
+      "heartbeatMaxBpm": 110,
+      "heartbeatVolume": 1,
+      "breathingVolume": 1,
+      "redOverlay": 1,
+      "hurtFlash": 0.08
+    },
+    "death": {
+      "enabled": true,
+      "lives": 5,
+      "livesObjective": "vidas",
+      "onNoLives": "kick",
+      "title": "PERDISTE UNA VIDA",
+      "titleOthers": "PERDIÓ UNA VIDA",
+      "titleEliminated": "ELIMINADO",
+      "durationSeconds": 6.5,
+      "showRemaining": true,
+      "volume": 1,
+      "chatPattern": ""
+    }
+  },
+  "ruleta": {
+    "intervaloMinutos": 30,
+    "colores": [
+      {
+        "nombre": "ROJO", "color": "#e3262e", "casillas": 2,
+        "significado": "Tensión, peligro, castigos, retos difíciles y el MOMENTO REVIIL",
+        "eventos": [
+          { "nombre": "CASTIGO", "peso": 6, "texto": "Castigo: todos con Debilidad II durante 3 minutos.", "comandos": ["effect give @a minecraft:weakness 180 1"] },
+          { "nombre": "RETO DIFÍCIL", "peso": 4, "texto": "Reto difícil: matad un esqueleto wither antes de 30 minutos. Si no, el staff pone el castigo.", "comandos": [] },
+          { "nombre": "MOMENTO REVIIL", "peso": 8, "reviil": true }
+        ]
+      },
+      {
+        "nombre": "VERDE", "color": "#3fcf4f", "casillas": 2,
+        "significado": "Avisos especiales, nada o algo bueno",
+        "eventos": [
+          { "nombre": "NADA", "peso": 10, "texto": "¡Os habéis librado! Esta vez no pasa nada.", "comandos": [] },
+          { "nombre": "REGALO", "peso": 6, "texto": "Regalo: todos reciben 2 manzanas doradas.", "comandos": ["give @a minecraft:golden_apple 2"] },
+          { "nombre": "VELOCIDAD", "peso": 5, "texto": "Todos con Velocidad II durante 3 minutos.", "comandos": ["effect give @a minecraft:speed 180 1"] }
+        ]
+      },
+      {
+        "nombre": "AMARILLO", "color": "#f6d21d", "casillas": 2,
+        "significado": "Mobs nuevos y eventos de criaturas",
+        "eventos": [
+          { "nombre": "EMBOSCADA", "peso": 10, "texto": "¡Mobs! Aparecen dos zombis junto a cada jugador.", "comandos": ["execute as @a[gamemode=survival] at @s run summon minecraft:zombie ~2 ~ ~", "execute as @a[gamemode=survival] at @s run summon minecraft:zombie ~-2 ~ ~"] },
+          { "nombre": "ARAÑAS", "peso": 8, "texto": "¡Mobs! Aparece una araña de cueva junto a cada jugador.", "comandos": ["execute as @a[gamemode=survival] at @s run summon minecraft:cave_spider ~1 ~ ~1"] },
+          { "nombre": "PHANTOMS", "peso": 6, "texto": "¡Mobs! Dos phantoms vuelan sobre cada jugador.", "comandos": ["execute as @a[gamemode=survival] at @s run summon minecraft:phantom ~ ~8 ~", "execute as @a[gamemode=survival] at @s run summon minecraft:phantom ~3 ~9 ~"] }
+        ]
+      },
+      {
+        "nombre": "NARANJA", "color": "#f5871f", "casillas": 2,
+        "significado": "Cambios de dificultad en el juego",
+        "eventos": [
+          { "nombre": "LENTITUD", "peso": 10, "texto": "Todos con Lentitud durante 2 minutos.", "comandos": ["effect give @a minecraft:slowness 120 0"] },
+          { "nombre": "NOCHE", "peso": 10, "texto": "Se hace de noche de golpe.", "comandos": ["time set midnight"] },
+          { "nombre": "TORMENTA", "peso": 8, "texto": "¡Tormenta eléctrica durante 5 minutos!", "comandos": ["weather thunder 300"] }
+        ]
+      },
+      {
+        "nombre": "AZUL", "color": "#2f8be6", "casillas": 3,
+        "significado": "Misiones (del día o secundarias) y avisos informativos",
+        "eventos": [
+          { "nombre": "MISIÓN DEL DÍA", "peso": 10, "texto": "Misión del día: conseguid 10 diamantes entre todos en 30 minutos.", "comandos": [] },
+          { "nombre": "MISIÓN", "peso": 10, "texto": "Misión: el primero que mate a un enderman se lleva un premio del staff.", "comandos": [] },
+          { "nombre": "MISIÓN SECUNDARIA", "peso": 6, "texto": "Misión secundaria: cread una granja de trigo antes de 20 minutos.", "comandos": [] }
+        ]
+      },
+      {
+        "nombre": "MORADO", "color": "#a14fe0", "casillas": 1,
+        "significado": "Retos de crafteo, armaduras y retos personalizados",
+        "eventos": [
+          { "nombre": "RETO DE CRAFTEO", "peso": 10, "texto": "Reto: el primero en fabricar una armadura de hierro completa gana un premio del staff.", "comandos": [] },
+          { "nombre": "RETO PERSONALIZADO", "peso": 6, "texto": "Reto del staff: ¡atentos al chat!", "comandos": [] }
+        ]
+      }
+    ],
+    "reviil": {
+      "minutosMin": 5,
+      "minutosMax": 20,
+      "giroMinutosMin": 2,
+      "giroMinutosMax": 4,
+      "bufosPermanentes": false
+    }
+  },
+  "dias": {
+    "horasPorDia": 24,
+    "minutosTormentaPorDia": 10,
+    "falloTotemPorcentaje": 3,
+    "escalaPorcentajePorDia": 5,
+    "nochesDeSangre": {
+      "porcentajeInicial": 20,
+      "subePorDia": 2,
+      "maximo": 60,
+      "hordaCadaSegundos": 30
+    },
+    "armaduraVacio": {
+      "probabilidadPiezaPorcentaje": 15,
+      "corazones": 4
+    }
+  },
+  "gameFolder": ".vortexsafio",
+  "updates": {
+    "url": "https://github.com/nameless160207-cell/vortexsafio-launcher/releases/latest/download/"
+  },
+  "memory": {
+    "defaultMb": 4096,
+    "minMb": 2048
+  },
+  "auth": {
+    "clientId": "00000000402b5328"
+  },
+  "news": [
+    {
+      "tag": "Evento",
+      "title": "¡Bienvenido a VortexSafio 1!",
+      "body": "Dale a JUGAR y el launcher se descarga todo lo que hace falta. La primera vez tarda un poco.",
+      "date": "2026-11-16"
+    },
+    {
+      "tag": "Aviso",
+      "title": "Usa tu cuenta de Microsoft",
+      "body": "Para entrar al servidor hace falta una cuenta con Minecraft: Java Edition comprado.",
+      "date": "2026-11-16"
+    }
+  ],
+  "mods": [],
+  "remoteConfigUrl": ""
+}

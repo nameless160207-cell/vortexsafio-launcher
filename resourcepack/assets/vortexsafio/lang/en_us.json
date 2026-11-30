@@ -1,0 +1,19 @@
+{
+  "menu.vortexsafio.play": "Play",
+  "menu.vortexsafio.options": "Options",
+  "menu.vortexsafio.quit": "Quit",
+  "menu.vortexsafio.resume": "Back to Game",
+  "menu.vortexsafio.disconnect": "Disconnect",
+  "subtitles.vortexsafio.lowhealth.heartbeat": "Racing heartbeat",
+  "subtitles.vortexsafio.lowhealth.breathing": "Heavy breathing",
+  "subtitles.vortexsafio.death": "A player was eliminated",
+  "subtitles.vortexsafio.death.vortex": "The vortex swallows them",
+  "death.vortexsafio.lives.you": "",
+  "death.vortexsafio.lives.you.one": "",
+  "death.vortexsafio.lives.other": "",
+  "death.vortexsafio.lives.other.one": "",
+  "death.vortexsafio.lives.unit": "LIVES LEFT",
+  "death.vortexsafio.lives.unit.one": "LIFE LEFT",
+  "death.vortexsafio.lives.none": "NO LIVES LEFT",
+  "death.vortexsafio.players": "%s PLAYERS LEFT"
+}

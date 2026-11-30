@@ -1,0 +1,19 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "vortexsafio:vacio"
+      }
+    ],
+    "humanoid_baby": [
+      {
+        "texture": "vortexsafio:vacio"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "vortexsafio:vacio"
+      }
+    ]
+  }
+}

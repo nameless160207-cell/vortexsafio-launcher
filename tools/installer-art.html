@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face {
+    font-family: 'Inter';
+    font-weight: 100 900;
+    src: url('../src/renderer/fonts/Inter-latin.woff2') format('woff2-variations');
+  }
+  html, body {
+    margin: 0;
+    background: #0a0a0b;
+    overflow: hidden;
+  }
+  .art {
+    position: relative;
+    overflow: hidden;
+    background: #0a0a0b;
+    color: #f5f5f5;
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .art svg {
+    position: absolute;
+    display: block;
+  }
+
+  /* Lateral de las páginas de bienvenida y final: 164 x 314 */
+  .sidebar {
+    width: 164px;
+    height: 314px;
+    background:
+      radial-gradient(120px 110px at 82px 78px, rgba(245, 184, 51, 0.2), rgba(245, 184, 51, 0) 100%),
+      linear-gradient(180deg, #0a0a0b 0%, #0d0d10 70%, #121216 100%);
+  }
+  .sidebar .swirl {
+    left: -48px;
+    top: 150px;
+    width: 260px;
+    height: 260px;
+    opacity: 0.05;
+  }
+  .sidebar .logo {
+    left: 4px;
+    top: 14px;
+    width: 156px;
+    height: auto;
+  }
+  .sidebar .rule {
+    position: absolute;
+    left: 70px;
+    top: 140px;
+    width: 24px;
+    height: 2px;
+    border-radius: 2px;
+    background: #f5b833;
+  }
+  .sidebar .sub {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 151px;
+    text-align: center;
+    color: #c9c9d1;
+    font-size: 7.6px;
+    font-weight: 700;
+    letter-spacing: 0.26em;
+    padding-left: 0.26em;
+  }
+  .sidebar .foot {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 16px;
+    text-align: center;
+    line-height: 1.6;
+  }
+  .sidebar .foot b {
+    display: block;
+    color: #8a8a93;
+    font-size: 7px;
+    font-weight: 700;
+    letter-spacing: 0.24em;
+    padding-left: 0.24em;
+  }
+  .sidebar .foot span {
+    color: #5c5c64;
+    font-size: 7.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+  }
+
+  /* Imagen de la cabecera (a la derecha del título de cada página): 150 x 57 */
+  .header {
+    width: 150px;
+    height: 57px;
+  }
+  .header .emblem {
+    right: 10px;
+    top: 9px;
+    width: 39px;
+    height: 39px;
+  }
+  .header .name {
+    position: absolute;
+    right: 57px;
+    top: 15px;
+    font-size: 10.6px;
+    font-weight: 900;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    /* Oro metálico, como las letras del logo */
+    background: linear-gradient(180deg, #fff3c4 0%, #ffd668 38%, #f2b02e 62%, #c98a1a 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .header .name em {
+    font-style: normal;
+  }
+  .header .tag {
+    position: absolute;
+    right: 57px;
+    top: 31px;
+    color: #8a8a93;
+    font-size: 6.6px;
+    font-weight: 700;
+    letter-spacing: 0.26em;
+    white-space: nowrap;
+  }
+</style>
+<script src="../src/renderer/logo.js"></script>
+</head>
+<body>
+<script>
+  const q = new URLSearchParams(location.search);
+  const what = q.get('what');
+  const word = q.get('name') || 'VortexSafio';
+  const number = q.get('number') || '';
+  const sub = (q.get('sub') || 'Evento de Minecraft').toUpperCase();
+  const version = q.get('version') || '';
+  const art = document.createElement('div');
+  art.className = `art ${what}`;
+  document.body.append(art);
+
+  window.__ready = (async () => {
+    await document.fonts.load('900 40px "Inter"');
+    await document.fonts.load('800 40px "Inter"');
+    await document.fonts.load('700 40px "Inter"');
+    if (what === 'sidebar') {
+      const swirl = VortexLogo.buildWheel({ size: 260, id: 'swirl' });
+      swirl.classList.add('swirl');
+      const logo = VortexLogo.buildStackedLogo({ word, number, width: 640, height: 440, glow: false, id: 'side' });
+      logo.classList.add('logo');
+      logo.setAttribute('width', '156');
+      logo.setAttribute('height', String(Math.round((156 * 440) / 640)));
+      art.append(swirl, logo);
+      art.insertAdjacentHTML('beforeend', '<div class="rule"></div><div class="sub"></div><div class="foot"><b>INSTALADOR OFICIAL</b><span></span></div>');
+      art.querySelector('.sub').textContent = sub;
+      art.querySelector('.foot span').textContent = version ? `Versión ${version}` : '';
+    } else {
+      const emblem = VortexLogo.buildEmblem({ size: 39, id: 'head' });
+      emblem.classList.add('emblem');
+      art.append(emblem);
+      art.insertAdjacentHTML('beforeend', '<div class="name"></div><div class="tag">LAUNCHER</div>');
+      const name = art.querySelector('.name');
+      name.textContent = word.toUpperCase();
+      if (number) {
+        const em = document.createElement('em');
+        em.textContent = ` ${number}`;
+        name.append(em);
+      }
+    }
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    return true;
+  })();
+</script>
+</body>
+</html>

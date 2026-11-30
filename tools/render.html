@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>render</title>
+<style>
+  @font-face { font-family: 'Inter'; font-weight: 100 900; src: url('../src/renderer/fonts/Inter-latin.woff2') format('woff2-variations'); }
+  html, body { margin: 0; padding: 0; background: transparent; overflow: hidden; }
+  #stage { position: absolute; left: 0; top: 0; line-height: 0; }
+</style>
+<script src="../src/renderer/logo.js"></script>
+</head>
+<body>
+<div id="stage"></div>
+<script>
+  const frame = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+
+  // Iconos: el emblema dibujado directamente a cada tamaño (en los pequeños, la versión simple).
+  window.makeIcons = async (sizes) => {
+    const images = {};
+    for (const size of sizes) {
+      const svg = VortexLogo.buildEmblem({ size, mode: size <= 32 ? 'simple' : 'full', margin: Math.max(0.5, size * 0.015) });
+      const img = new Image();
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(svg));
+      await img.decode();
+      const c = document.createElement('canvas');
+      c.width = c.height = size;
+      c.getContext('2d').drawImage(img, 0, 0, size, size);
+      images[size] = c.toDataURL('image/png');
+    }
+    return { images };
+  };
+
+  window.__ready = (async () => {
+    const q = new URLSearchParams(location.search);
+    await document.fonts.load('900 100px "Inter"');
+    await document.fonts.load('800 100px "Inter"');
+    await document.fonts.ready;
+    const stage = document.getElementById('stage');
+    const what = q.get('what');
+    if (what === 'title') {
+      stage.appendChild(VortexLogo.buildLogo({ word: q.get('word'), number: q.get('number'), width: 1024, height: 176, id: 'title' }));
+    } else if (what === 'stacked') {
+      stage.appendChild(VortexLogo.buildStackedLogo({ word: q.get('word'), number: q.get('number'), subtitle: q.get('subtitle'), width: 640, height: 440, id: 'stacked' }));
+    } else if (what === 'edition') {
+      stage.appendChild(VortexLogo.buildEdition({ text: q.get('text'), width: 512, height: 56, id: 'edition' }));
+    } else if (what === 'wheel') {
+      stage.appendChild(VortexLogo.buildWheel({ size: 512, id: 'wheel' }));
+    }
+    await frame();
+    return true;
+  })();
+</script>
+</body>
+</html>

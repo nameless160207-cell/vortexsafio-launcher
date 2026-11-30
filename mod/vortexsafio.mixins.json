@@ -1,0 +1,10 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "com.vortexsafio.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["HudMixin", "TitleScreenMixin", "PauseScreenMixin", "MusicManagerMixin", "ChatListenerMixin", "ToastManagerMixin", "DeathScreenMixin", "BossHealthOverlayMixin", "ItemStackMixin"],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

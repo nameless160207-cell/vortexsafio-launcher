@@ -1,0 +1,27 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:custom_model_data",
+    "index": 0,
+    "cases": [
+      {
+        "when": "vortexsafio:cuchara",
+        "model": {
+          "type": "minecraft:model",
+          "model": "vortexsafio:item/cuchara"
+        }
+      },
+      {
+        "when": "vortexsafio:tenedor",
+        "model": {
+          "type": "minecraft:model",
+          "model": "vortexsafio:item/tenedor"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "minecraft:item/carrot_on_a_stick"
+    }
+  }
+}
